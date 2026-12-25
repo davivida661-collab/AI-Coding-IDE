@@ -3,9 +3,9 @@
 **nildoxzbr AI Coding IDE** (também conhecida como **CODEX-IDE**) é a primeira IDE Android com compilador APK nativo on-device e motor de IA gratuito **nildoxzbr AI**. Projeto de [nildoxzbr](https://www.youtube.com/@nildoxzbr).
 
 > 🌐 **VISITE A VITRINE OFICIAL / OFFICIAL SHOWCASE:**  
-> 👉 **[https://saboracaiteria.github.io/AI-Coding-IDE/](https://saboracaiteria.github.io/AI-Coding-IDE/)**  
+> 👉 **[https://davivida661-collab.github.io/AI-Coding-IDE/](https://davivida661-collab.github.io/AI-Coding-IDE/)**  
 > *(Apresentação visual interativa, comparativo de recursos, seletor de idiomas EN/PT e download direto do APK)*  
-> 🏎️ **[Kart 3D Arcade — jogo de corrida 3D no navegador](https://saboracaiteria.github.io/AI-Coding-IDE/mario-kart.html)**
+> 🏎️ **[Kart 3D Arcade — jogo de corrida 3D no navegador](https://davivida661-collab.github.io/AI-Coding-IDE/mario-kart.html)**
 
 ---
 
@@ -20,7 +20,7 @@
 [![Compiler](https://img.shields.io/badge/Compiler-100%25%20On--Device%20Native-FF6F00?style=for-the-badge&logo=android&logoColor=white)](#)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local%20%26%20Zero--Cloud-4CAF50?style=for-the-badge&logo=shield&logoColor=white)](#)
 [![Release](https://img.shields.io/badge/Release-v3.0.80--DELUX-purple?style=for-the-badge&logo=github)](https://github.com/saboracaiteria/AI-Coding-IDE/releases/latest)
-[![Website](https://img.shields.io/badge/Official_Site-Landing_Page-00E676?style=for-the-badge&logo=googlechrome&logoColor=white)](https://saboracaiteria.github.io/AI-Coding-IDE/)
+[![Website](https://img.shields.io/badge/Official_Site-Landing_Page-00E676?style=for-the-badge&logo=googlechrome&logoColor=white)](https://davivida661-collab.github.io/AI-Coding-IDE/)
 
 </div>
 
@@ -28,7 +28,7 @@
 
 <div align="center">
   <p>
-    <a href="https://saboracaiteria.github.io/AI-Coding-IDE/">
+    <a href="https://davivida661-collab.github.io/AI-Coding-IDE/">
       <img src="https://img.shields.io/badge/🌐_ABRIR_VITRINE_OFICIAL_(WEB)-00B0FF?style=for-the-badge&logo=googlechrome&logoColor=white" height="48" alt="Abrir Vitrine Oficial">
     </a>
     &nbsp;
@@ -46,7 +46,7 @@
 ---
 
 <div align="center">
-  <a href="https://saboracaiteria.github.io/AI-Coding-IDE/" title="Clique para abrir a Vitrine Web Oficial">
+  <a href="https://davivida661-collab.github.io/AI-Coding-IDE/" title="Clique para abrir a Vitrine Web Oficial">
     <img src="comparison.jpg" alt="AI Coding IDE Feature Comparison" width="100%" style="border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.25); cursor: pointer;" />
   </a>
 </div>
@@ -71,13 +71,14 @@ Equipped with an **Autonomous AI Agent**, an ultra-fast **On-Device Native Compi
 * **1-Click APK Installation:** Built-in APK installer launches the Android package installation flow instantly from the file explorer.
 * **Universal Compatibility:** Fully tested and optimized for Android 8.0 up to Android 14 / 15 and HyperOS.
 
-### 🤖 2. Autonomous AI Agent with JEv System 1
+### 🤖 2. Autonomous AI Agent with JEV System 1
+* **Free Bundled Models — nildoxzbr AI 1–4:** Built-in free model family with multimodal vision for UI screenshots and layouts, no paid API key required.
 * **Full Agentic Workflow:** The AI doesn't just predict code—it reads files, plans complex tasks, writes surgical diffs, runs terminal diagnostic commands, and verifies results in real-time.
-* **JEv System 1 Reflex Engine (10–30 ms):** Ultra-fast deterministic on-device scanner and intent router (< 0.1 ms routing) that parses AST, monoliths, symbols, and binary structures before invoking the LLM, dramatically cutting latency and token usage.
+* **JEV System 1 Reflex Engine (10–30 ms):** Ultra-fast deterministic on-device scanner and intent router (< 0.1 ms routing) that parses AST, monoliths, symbols, and binary structures before invoking the LLM, dramatically cutting latency and token usage.
 * **Surgical Code & Binary Search:** Replaces sluggish shell searches (`grep`/`find`) with the native `jev_scan` engine for instant code extraction.
 * **Consolidated Reasoning:** Clean, modern reasoning summaries keep the chat uncluttered and focused on results.
 * **Integrated Live Preview & Web Engine:** Instant browser evaluation, DOM diagnostics, and live CSS/HTML testing directly in the mobile workspace.
-* **Model Agnostic:** Connect directly to **DeepSeek (V3 & Reasoner)**, **Claude 3.5 / 3.7**, **GPT-4o**, **Google Gemini**, **NVIDIA NIM**, **OpenRouter**, or run local offline GGUF models.
+* **Model Agnostic:** Connect directly to **DeepSeek (V3 & Reasoner)**, **Claude 3.5 / 3.7**, **GPT-4o**, **Google Gemini**, **NVIDIA NIM**, **OpenRouter**, or run local offline GGUF/Ollama models.
 
 ### 💻 3. Professional Mobile Code Editor
 * **Desktop-Grade Capabilities:** Full syntax highlighting for 50+ languages, smart code completion, bracket matching, and error linting.
@@ -144,9 +145,10 @@ Unindo um **Agente de IA Autônomo**, um motor de **Compilação Nativa On-Devic
 * **Instalação em 1 Toque:** Instalador nativo integrado que permite testar o APK gerado no próprio aparelho em segundos.
 * **Compatibilidade Ampla:** Testado e aprovado do Android 8.0 até o Android 14 / 15 e HyperOS.
 
-### 🤖 2. Agente de IA com JEv Sistema 1
+### 🤖 2. Agente de IA com JEV Sistema 1
+* **Modelos Gratuitos Inclusos — nildoxzbr AI 1 a 4:** Família de modelos gratuita integrada, com visão multimodal para prints e layouts, sem chave de API paga.
 * **Fluxo Agêntico Completo:** A IA não apenas responde texto—ela inspeciona pastas, lê arquivos, aplica correções cirúrgicas de código, executa comandos no terminal e testa a aplicação.
-* **Motor JEv Sistema 1 (10–30 ms):** Varredura nativa e roteamento determinístico ultra-rápido (< 0,1 ms) que filtra AST, monolitos, símbolos e estruturas binárias antes de chamar a LLM, reduzindo drasticamente tokens e latência.
+* **Motor JEV Sistema 1 (10–30 ms):** Varredura nativa e roteamento determinístico ultra-rápido (< 0,1 ms) que filtra AST, monolitos, símbolos e estruturas binárias antes de chamar a LLM, reduzindo drasticamente tokens e latência.
 * **Busca Cirúrgica de Código:** Substitui comandos lentos de terminal (`grep`/`find`) pelo scanner nativo de alta performance `jev_scan`.
 * **Chat Limpo e Moderno:** Raciocínio condensado em cards elegantes e histórico de ferramentas compacto e organizado.
 * **Navegador Live Preview Integrado:** Avaliação instantânea de JavaScript, inspeção de DOM e testes de CSS/HTML em tempo real na workspace.
@@ -179,7 +181,7 @@ Unindo um **Agente de IA Autônomo**, um motor de **Compilação Nativa On-Devic
 ## 📥 Download e Instalação
 
 👉 **[Baixar APK Oficial (v3.0.80 DELUX)](https://github.com/saboracaiteria/AI-Coding-IDE/releases/download/v3.0.80-delux/AI-Coding-IDE-v3.0.80-delux-arm64.apk)** *(Download direto .apk ~195 MB)*
-🌐 **[Acessar Vitrine Web Oficial](https://saboracaiteria.github.io/AI-Coding-IDE/)**  
+🌐 **[Acessar Vitrine Web Oficial](https://davivida661-collab.github.io/AI-Coding-IDE/)**  
 📦 **[Ver Histórico de Versões no GitHub](https://github.com/saboracaiteria/AI-Coding-IDE/releases/latest)**
 
 ### Requisitos:
