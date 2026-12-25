@@ -28,6 +28,7 @@
   <!-- Ícones e PWA -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
 
   <!-- Schema.org JSON-LD para Google Search Console & Rich Snippets -->
   <script type="application/ld+json">
@@ -90,7 +91,8 @@
   }
   </script>
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#090a0f">
   <meta name="description" content="IDE Android com compilador APK nativo on-device: compile e instale apps em ~12s, IA autônoma gratuita, terminal Linux e motores de jogos. Sem PC ou nuvem.">
   <meta name="robots" content="index, follow">
@@ -115,7 +117,7 @@
       --accent-blue: #00b0ff;
       --accent-amber: #ffb300;
       --text: #f0f2fa;
-      --text-muted: #8e93a6;
+      --text-muted: #a7adc2;
       --text-sub: #b4b8cc;
       --radius-sm: 8px;
       --radius-md: 14px;
@@ -127,6 +129,45 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+    }
+
+    ::selection {
+      background: rgba(0, 230, 118, 0.35);
+      color: #ffffff;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent-blue);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -80px;
+      left: 16px;
+      z-index: 200;
+      padding: 10px 16px;
+      border-radius: var(--radius-full);
+      background: var(--primary);
+      color: #041009;
+      font-weight: 800;
+      text-decoration: none;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus { top: 14px; }
+
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
 
     body {
@@ -180,7 +221,7 @@
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       z-index: 100;
-      padding: 14px 20px;
+      padding: calc(14px + env(safe-area-inset-top)) 20px 14px;
     }
     .nav-container {
       max-width: 1200px;
@@ -235,7 +276,8 @@
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-muted);
-      padding: 5px 12px;
+      padding: 7px 12px;
+      min-height: 36px;
       font-size: 0.78rem;
       font-weight: 700;
       border-radius: var(--radius-full);
@@ -329,14 +371,16 @@
       50% { opacity: 0.4; transform: scale(0.85); }
     }
     .hero h1 {
-      font-size: 3.2rem;
+      font-size: clamp(2.05rem, 6vw, 3.2rem);
       font-weight: 800;
       line-height: 1.14;
       letter-spacing: -1.4px;
       margin-bottom: 18px;
       background: linear-gradient(180deg, #ffffff 40%, #b0b7cb 100%);
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
+      color: transparent;
     }
     .hero p {
       font-size: 1.15rem;
@@ -440,7 +484,7 @@
     /* Redesigned Responsive Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
       gap: 20px;
     }
     .card {
@@ -654,7 +698,9 @@
       margin-bottom: 16px;
       background: linear-gradient(135deg, #ffffff 0%, #c9a7ff 45%, #00b0ff 100%);
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
+      color: transparent;
     }
     .engines-sub {
       font-size: 1.06rem;
@@ -805,6 +851,11 @@
       overflow-x: auto;
       position: relative;
     }
+    .engines-luau-strip pre {
+      margin: 0;
+      white-space: pre;
+      font: inherit;
+    }
     .engines-luau-strip::before {
       content: 'Luau (--!strict)';
       position: absolute;
@@ -854,6 +905,101 @@
       color: var(--text-muted);
       font-size: 0.93rem;
       line-height: 1.6;
+    }
+
+    /* FAQ accordion (details/summary) */
+    details.faq-item { padding: 0; overflow: hidden; }
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 24px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      flex-shrink: 0;
+      width: 30px; height: 30px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: rgba(0, 230, 118, 0.14);
+      color: var(--primary);
+      font-size: 1.2rem;
+      transition: transform 0.2s ease;
+    }
+    details.faq-item[open] summary::after { transform: rotate(45deg); }
+    details.faq-item p { padding: 0 24px 22px; }
+
+    /* Screenshots gallery */
+    .gallery-section {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto 70px;
+      padding: 0 20px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    .gallery-item {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .gallery-item:hover { transform: translateY(-4px); border-color: rgba(0, 230, 118, 0.4); }
+    .gallery-item a { display: block; }
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: top;
+      background: var(--surface-elevated);
+    }
+    .gallery-item figcaption {
+      padding: 13px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    /* nildoxzbr engine section */
+    .engine-section {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin: 0 auto 80px;
+      padding: 34px 30px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, rgba(124, 77, 255, 0.14), rgba(0, 230, 118, 0.06));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .engine-section h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 14px; }
+    .engine-section p { color: var(--text-sub); margin-bottom: 16px; }
+    .engine-section ul { padding-left: 20px; color: var(--text-muted); display: grid; gap: 9px; }
+    .engine-section strong { color: var(--text); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .card:hover, .engine-card:hover, .gallery-item:hover,
+      .btn-primary:hover, .btn-secondary:hover { transform: none; }
     }
 
     /* Download Banner */
@@ -906,7 +1052,21 @@
       }
       .nav-container {
         gap: 8px;
+        flex-wrap: wrap;
       }
+      .nav-cta { display: contents; }
+      .nav-cta .btn-primary { order: 2; margin-left: auto; }
+      .lang-switch {
+        order: 3;
+        flex: 1 1 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .lang-switch::-webkit-scrollbar { display: none; }
+      .lang-btn { flex: 0 0 auto; }
       .logo {
         font-size: 1rem;
         gap: 6px;
@@ -917,16 +1077,10 @@
       }
       .nav-cta {
         gap: 6px;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-      }
-      .lang-switch {
-        flex-wrap: wrap;
-        justify-content: center;
       }
       .lang-btn {
-        padding: 4px 8px;
-        font-size: 0.72rem;
+        padding: 6px 10px;
+        font-size: 0.74rem;
       }
       .btn-nav-gh {
         display: none;
@@ -944,10 +1098,13 @@
         margin-bottom: 14px;
       }
       .hero h1 {
-        font-size: 2.1rem;
         letter-spacing: -0.8px;
         line-height: 1.18;
       }
+      .gallery-section { padding: 0 14px; margin-bottom: 50px; }
+      .engine-section { margin: 0 14px 60px; padding: 26px 20px; }
+      details.faq-item summary { padding: 17px 18px; font-size: 1rem; }
+      details.faq-item p { padding: 0 18px 19px; }
       .hero p {
         font-size: 1rem;
         margin-bottom: 24px;
@@ -1025,7 +1182,8 @@
   </style>
   <meta name="keywords" content="ai coding ide, codex ide, codex ide mobile, antigravity mobile, google studio mobile, google ai studio mobile, deepseek android, android code editor, monaco editor mobile">
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#conteudo" data-i18n="skip_content">Pular para o conteúdo</a>
 
   <div class="glow-sphere glow-1"></div>
   <div class="glow-sphere glow-2"></div>
@@ -1034,23 +1192,23 @@
   <!-- Navigation -->
   <header>
     <div class="nav-container">
-      <a href="#" class="logo">
+      <a href="./" class="logo" aria-label="AI Coding IDE">
         <span>⚡ AI Coding IDE</span>
         <span class="logo-badge">v3.0.80 DELUX</span>
       </a>
       <div class="nav-cta">
         <!-- Bilingual Toggle Button Group -->
         <div class="lang-switch" role="group" aria-label="Idioma / Language">
-          <button type="button" class="lang-btn active" data-lang="pt" aria-label="Português">🇧🇷 PT</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-label="English">🇺🇸 EN</button>
-          <button type="button" class="lang-btn" data-lang="tr" aria-label="Türkçe">🇹🇷 TR</button>
-          <button type="button" class="lang-btn" data-lang="ru" aria-label="Русский">🇷🇺 RU</button>
-          <button type="button" class="lang-btn" data-lang="zh" aria-label="中文">🇨🇳 ZH</button>
-          <button type="button" class="lang-btn" data-lang="es" aria-label="Español">🇪🇸 ES</button>
+          <button type="button" class="lang-btn active" data-lang="pt" aria-label="Português" aria-pressed="true">🇧🇷 PT</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-label="English" aria-pressed="false">🇺🇸 EN</button>
+          <button type="button" class="lang-btn" data-lang="tr" aria-label="Türkçe" aria-pressed="false">🇹🇷 TR</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-label="Русский" aria-pressed="false">🇷🇺 RU</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-label="中文" aria-pressed="false">🇨🇳 ZH</button>
+          <button type="button" class="lang-btn" data-lang="es" aria-label="Español" aria-pressed="false">🇪🇸 ES</button>
         </div>
 
-        <a href="https://github.com/saboracaiteria/AI-Coding-IDE" target="_blank" class="btn btn-secondary btn-nav-gh" aria-label="GitHub Repository">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        <a href="https://github.com/saboracaiteria/AI-Coding-IDE" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-nav-gh" aria-label="GitHub Repository">
+          <svg aria-hidden="true" focusable="false" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
           <span>GitHub</span>
         </a>
         <a href="https://github.com/saboracaiteria/AI-Coding-IDE/releases/download/v3.0.80-delux/AI-Coding-IDE-v3.0.80-delux-arm64.apk" class="btn btn-primary">
@@ -1060,6 +1218,7 @@
     </div>
   </header>
 
+  <main id="conteudo">
   <!-- Hero Section -->
   <section class="hero">
     <div class="hero-tag" data-i18n-html="hero_tag">
@@ -1070,10 +1229,10 @@
     
     <div class="hero-actions">
       <a href="https://github.com/saboracaiteria/AI-Coding-IDE/releases/download/v3.0.80-delux/AI-Coding-IDE-v3.0.80-delux-arm64.apk" class="btn btn-primary">
-        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+        <svg aria-hidden="true" focusable="false" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
         <span data-i18n="hero_download">Baixar APK Oficial (v3.0.80 DELUX)</span>
       </a>
-      <a href="https://github.com/saboracaiteria/AI-Coding-IDE" target="_blank" class="btn btn-secondary">
+      <a href="https://github.com/saboracaiteria/AI-Coding-IDE" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
         <span data-i18n="hero_releases">Ver Código & Releases no GitHub</span>
       </a>
     </div>
@@ -1115,7 +1274,7 @@
       <!-- Card 1: Compilador -->
       <div class="card">
         <div class="card-header">
-          <div class="card-icon">⚡</div>
+          <div class="card-icon" aria-hidden="true">⚡</div>
           <div>
             <span class="card-tag" data-i18n="c1_tag">Motor Nativo</span>
             <h3 data-i18n="c1_title">Compilador On-Device (~12s)</h3>
@@ -1127,13 +1286,13 @@
       <!-- Card 2: Modelos nildoxzbr (DESTAQUE OURO) -->
       <div class="card card-highlight">
         <div class="card-header">
-          <div class="card-icon">🤖</div>
+          <div class="card-icon" aria-hidden="true">🤖</div>
           <div>
             <span class="card-tag" style="background: rgba(0, 230, 118, 0.25); color: #00e676;" data-i18n="c2_tag">IA Free & Ilimitada</span>
             <h3 data-i18n="c2_title">Modelos Livres: nildoxzbr 1 e 2</h3>
           </div>
         </div>
-        <p data-i18n="c2_desc">Acesso total e gratuito aos modelos <strong>nildoxzbr</strong> e <strong>nildoxzbr-2</strong> de alto raciocínio de código e visão multimodal para prints e layouts, sem exigir chaves pagas.</p>
+        <p data-i18n="c2_desc">Acesso total e gratuito aos modelos nildoxzbr e nildoxzbr-2 de alto raciocínio de código e visão multimodal para prints e layouts, sem exigir chaves pagas.</p>
         <div class="card-pill">
           <span>✈️</span>
           <span data-i18n="c2_pill">Reset de cota instantâneo em 5s com modo avião</span>
@@ -1143,7 +1302,7 @@
       <!-- Card 3: JEV Sistema 1 -->
       <div class="card">
         <div class="card-header">
-          <div class="card-icon">🧠</div>
+          <div class="card-icon" aria-hidden="true">🧠</div>
           <div>
             <span class="card-tag" data-i18n="c3_tag">Zero Latência</span>
             <h3 data-i18n="c3_title">Cérebro Híbrido: JEV Sistema 1</h3>
@@ -1155,7 +1314,7 @@
       <!-- Card 4: Engenharia Reversa -->
       <div class="card">
         <div class="card-header">
-          <div class="card-icon">🔍</div>
+          <div class="card-icon" aria-hidden="true">🔍</div>
           <div>
             <span class="card-tag" data-i18n="c4_tag">APK Tooling</span>
             <h3 data-i18n="c4_title">Engenharia Reversa Silenciosa</h3>
@@ -1167,7 +1326,7 @@
       <!-- Card 5: Monaco & Diff -->
       <div class="card">
         <div class="card-header">
-          <div class="card-icon">💻</div>
+          <div class="card-icon" aria-hidden="true">💻</div>
           <div>
             <span class="card-tag" data-i18n="c5_tag">Ergonomia</span>
             <h3 data-i18n="c5_title">Editor Monaco & Diff Inline</h3>
@@ -1179,7 +1338,7 @@
       <!-- Card 6: Studio 3D -->
       <div class="card">
         <div class="card-header">
-          <div class="card-icon">🎮</div>
+          <div class="card-icon" aria-hidden="true">🎮</div>
           <div>
             <span class="card-tag" data-i18n="c6_tag">Three.js Engine</span>
             <h3 data-i18n="c6_title">Studio 3D & Motor Codex3D</h3>
@@ -1190,6 +1349,41 @@
     </div>
   </section>
 
+
+  <!-- Screenshots Gallery -->
+  <section class="gallery-section" aria-labelledby="gallery-heading">
+    <div class="section-title">
+      <h2 id="gallery-heading" data-i18n="gallery_title">Veja a IDE por dentro</h2>
+      <p data-i18n="gallery_subtitle">Telas reais do aplicativo: editor, menus, comparativo e layout no celular e no PC. Toque numa imagem para ampliar.</p>
+    </div>
+    <div class="gallery-grid">
+      <figure class="gallery-item">
+        <a href="assets/layout_mockup.jpg" target="_blank" rel="noopener noreferrer">
+          <img src="assets/layout_mockup.jpg" alt="Layout da AI Coding IDE no celular" data-i18n-alt="gal_layout" width="768" height="1376" loading="lazy" decoding="async">
+        </a>
+        <figcaption data-i18n="gal_layout">Layout da AI Coding IDE no celular</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <a href="assets/cards_and_menus.jpg" target="_blank" rel="noopener noreferrer">
+          <img src="assets/cards_and_menus.jpg" alt="Cards e menus da AI Coding IDE" data-i18n-alt="gal_cards" width="768" height="1376" loading="lazy" decoding="async">
+        </a>
+        <figcaption data-i18n="gal_cards">Cards e menus da AI Coding IDE</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <a href="assets/comparison_pc.jpg" target="_blank" rel="noopener noreferrer">
+          <img src="assets/comparison_pc.jpg" alt="Comparativo da AI Coding IDE com o PC" data-i18n-alt="gal_pc" width="1376" height="768" loading="lazy" decoding="async">
+        </a>
+        <figcaption data-i18n="gal_pc">Comparativo da AI Coding IDE com o PC</figcaption>
+      </figure>
+      <figure class="gallery-item">
+        <a href="assets/comparison_mobile.jpg" target="_blank" rel="noopener noreferrer">
+          <img src="assets/comparison_mobile.jpg" alt="Comparativo da AI Coding IDE no celular" data-i18n-alt="gal_mobile" width="1376" height="768" loading="lazy" decoding="async">
+        </a>
+        <figcaption data-i18n="gal_mobile">Comparativo da AI Coding IDE no celular</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- BATTLE TABLE SECTION: Mobile Competitors & PC Software -->
   <section class="comparison-section">
     <div class="section-title">
@@ -1197,15 +1391,16 @@
       <p data-i18n="battle_subtitle">Veja por que a AI Coding IDE supera tanto os aplicativos móveis tradicionais quanto o pesado ecossistema de PC.</p>
     </div>
 
-    <div class="table-responsive">
+    <div class="table-responsive" tabindex="0" role="region" aria-label="Tabela comparativa / Comparison table">
       <table class="battle-table">
+        <caption class="visually-hidden" data-i18n="table_caption">Comparativo entre editores mobile, Termux, Android Studio e AI Coding IDE</caption>
         <thead>
           <tr>
-            <th data-i18n="th_cap">Capacidade / Recurso</th>
-            <th data-i18n="th_mob">Editores Mobile (Acode / Spck)</th>
-            <th data-i18n="th_ter">Termux (CLI Pura)</th>
-            <th data-i18n="th_pc">Android Studio (PC)</th>
-            <th class="highlight-header" data-i18n="th_aic">⚡ AI Coding IDE v3.0.80</th>
+            <th scope="col" data-i18n="th_cap">Capacidade / Recurso</th>
+            <th scope="col" data-i18n="th_mob">Editores Mobile (Acode / Spck)</th>
+            <th scope="col" data-i18n="th_ter">Termux (CLI Pura)</th>
+            <th scope="col" data-i18n="th_pc">Android Studio (PC)</th>
+            <th scope="col" class="highlight-header" data-i18n="th_aic">⚡ AI Coding IDE v3.0.80</th>
           </tr>
         </thead>
         <tbody>
@@ -1261,7 +1456,7 @@
     <div class="engines-banner">
       <div class="engines-inner">
         <div class="engines-eyebrow">
-          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
           <span data-i18n="eng_eyebrow">Novo • Motores de Jogos Exclusivos</span>
         </div>
         <h2 id="engines-heading" class="engines-headline" data-i18n="eng_headline">Crie Jogos Reais no Celular: Roblox &amp; Godot Mobile</h2>
@@ -1271,7 +1466,7 @@
           <!-- ROBLOX ENGINE CARD -->
           <div class="engine-card roblox">
             <div class="engine-card-head">
-              <div class="engine-logo roblox-logo">🟦</div>
+              <div class="engine-logo roblox-logo" aria-hidden="true">🟦</div>
               <div class="engine-title-group">
                 <div class="engine-super" data-i18n="eng_roblox_super">Motor Nativo • Three.js + DataView</div>
                 <h3 data-i18n="eng_roblox_title">Roblox Humanoid Engine</h3>
@@ -1279,10 +1474,10 @@
             </div>
             <p class="engine-desc" data-i18n="eng_roblox_desc">Motor completo de avatares Roblox com rigging anatômico R6 e R15, malhas binárias .mesh v2.00 parseadas via DataView, cinemática inversa procedural e exportação GLB/GLTF direta no smartphone.</p>
             <div class="engine-features">
-              <div class="ef-item"><div class="ef-icon blue">⚙️</div><span data-i18n="eng_r1">Skeleton R6 &amp; R15 com 15 ossos articulados e UV Flip automático</span></div>
-              <div class="ef-item"><div class="ef-icon blue">🎮</div><span data-i18n="eng_r2">Locomoção procedural via RunService.RenderStepped sem animações pré-gravadas</span></div>
-              <div class="ef-item"><div class="ef-icon purple">🗡️</div><span data-i18n="eng_r3">Hitbox de combate validado no servidor + DataStore com pcall e retry automático</span></div>
-              <div class="ef-item"><div class="ef-icon blue">🏃</div><span data-i18n="eng_r4">Parkour com raycast de vault e detecção de obstáculos em tempo real</span></div>
+              <div class="ef-item"><div class="ef-icon blue" aria-hidden="true">⚙️</div><span data-i18n="eng_r1">Skeleton R6 &amp; R15 com 15 ossos articulados e UV Flip automático</span></div>
+              <div class="ef-item"><div class="ef-icon blue" aria-hidden="true">🎮</div><span data-i18n="eng_r2">Locomoção procedural via RunService.RenderStepped sem animações pré-gravadas</span></div>
+              <div class="ef-item"><div class="ef-icon purple" aria-hidden="true">🗡️</div><span data-i18n="eng_r3">Hitbox de combate validado no servidor + DataStore com pcall e retry automático</span></div>
+              <div class="ef-item"><div class="ef-icon blue" aria-hidden="true">🏃</div><span data-i18n="eng_r4">Parkour com raycast de vault e detecção de obstáculos em tempo real</span></div>
             </div>
             <div class="engine-lua-badge">--!strict &nbsp;·&nbsp; Luau v2 &nbsp;·&nbsp; type-safe</div>
           </div>
@@ -1290,7 +1485,7 @@
           <!-- GODOT MOBILE ENGINE CARD -->
           <div class="engine-card godot">
             <div class="engine-card-head">
-              <div class="engine-logo godot-logo">🎯</div>
+              <div class="engine-logo godot-logo" aria-hidden="true">🎯</div>
               <div class="engine-title-group">
                 <div class="engine-super" data-i18n="eng_godot_super">Engine Móvel • GDScript + GDExtension</div>
                 <h3 data-i18n="eng_godot_title">Godot Mobile Engine</h3>
@@ -1298,10 +1493,10 @@
             </div>
             <p class="engine-desc" data-i18n="eng_godot_desc">Crie, compile e execute projetos Godot 4.x diretamente no Android — com suporte a GDScript, exportação de cenas 2D/3D, físicas integradas e depuração visual no próprio dispositivo, sem espelhar para PC.</p>
             <div class="engine-features">
-              <div class="ef-item"><div class="ef-icon green">🚀</div><span data-i18n="eng_g1">Projetos Godot 4.x executados nativamente no ARM64 sem emulação</span></div>
-              <div class="ef-item"><div class="ef-icon green">🌍</div><span data-i18n="eng_g2">Cenas 2D e 3D com físicas, colisores e iluminação global em tempo real</span></div>
-              <div class="ef-item"><div class="ef-icon green">🤖</div><span data-i18n="eng_g3">Agente de IA escreve GDScript e corrige erros de cena autonomamente</span></div>
-              <div class="ef-item"><div class="ef-icon purple">📦</div><span data-i18n="eng_g4">Exportação direta para APK jogável — instala no celular com 1 toque</span></div>
+              <div class="ef-item"><div class="ef-icon green" aria-hidden="true">🚀</div><span data-i18n="eng_g1">Projetos Godot 4.x executados nativamente no ARM64 sem emulação</span></div>
+              <div class="ef-item"><div class="ef-icon green" aria-hidden="true">🌍</div><span data-i18n="eng_g2">Cenas 2D e 3D com físicas, colisores e iluminação global em tempo real</span></div>
+              <div class="ef-item"><div class="ef-icon green" aria-hidden="true">🤖</div><span data-i18n="eng_g3">Agente de IA escreve GDScript e corrige erros de cena autonomamente</span></div>
+              <div class="ef-item"><div class="ef-icon purple" aria-hidden="true">📦</div><span data-i18n="eng_g4">Exportação direta para APK jogável — instala no celular com 1 toque</span></div>
             </div>
             <div class="engine-gdot-badge">GDScript 4.x &nbsp;·&nbsp; ARM64 Native &nbsp;·&nbsp; No PC</div>
           </div>
@@ -1309,7 +1504,7 @@
 
         <!-- LUAU CODE STRIP -->
         <div class="engines-luau-strip">
-<span class="luau-cmt">-- Exemplo real: Parkour Vault gerado pela IA no celular</span>
+<pre><code><span class="luau-cmt">-- Exemplo real: Parkour Vault gerado pela IA no celular</span>
 <span class="luau-kw">--!strict</span>
 <span class="luau-kw">local</span> RunService = game:GetService(<span class="luau-str">"RunService"</span>)
 <span class="luau-kw">local function</span> <span class="luau-fn">detectVault</span>(hrp: BasePart): <span class="luau-kw">boolean</span>
@@ -1318,7 +1513,7 @@
 <span class="luau-kw">end</span>
 RunService.RenderStepped:Connect(<span class="luau-kw">function</span>() <span class="luau-cmt">-- gerado autonomamente pela IDE ✅</span>
   <span class="luau-kw">if</span> <span class="luau-fn">detectVault</span>(char.HumanoidRootPart) <span class="luau-kw">then</span> hum:ChangeState(Enum.HumanoidStateType.Jumping) <span class="luau-kw">end</span>
-<span class="luau-kw">end</span>)
+<span class="luau-kw">end</span>)</code></pre>
         </div>
       </div>
     </div>
@@ -1331,25 +1526,25 @@ RunService.RenderStepped:Connect(<span class="luau-kw">function</span>() <span c
       <p data-i18n="faq_subtitle">Tudo o que você precisa saber sobre o desenvolvimento de apps nativos no smartphone.</p>
     </div>
 
-    <div class="faq-item">
-      <h3 data-i18n="faq_q1">Como a AI Coding IDE substitui o Android Studio de PC?</h3>
+    <details class="faq-item" open>
+      <summary data-i18n="faq_q1">Como a AI Coding IDE substitui o Android Studio de PC?</summary>
       <p data-i18n="faq_a1">Ela embarca diretamente no Android as ferramentas oficiais de compilação da Google (AAPT2, D8, ECJ e Apksig). Você escreve seu código em Java/Kotlin ou deixa a IA escrever, e com um toque o APK é gerado e instalado no próprio aparelho em cerca de 12 segundos.</p>
-    </div>
+    </details>
 
-    <div class="faq-item">
-      <h3 data-i18n="faq_q2">Por que ela é superior a editores como Termux, Acode ou Spck Editor?</h3>
+    <details class="faq-item">
+      <summary data-i18n="faq_q2">Por que ela é superior a editores como Termux, Acode ou Spck Editor?</summary>
       <p data-i18n="faq_a2">Acode e Spck são limitados a páginas HTML/CSS/JS simples e não geram arquivos executáveis Android. O Termux é apenas uma tela preta de terminal sem interface moderna. A AI Coding IDE une um editor de código profissional Monaco, terminal integrado, compilador nativo e agentes de inteligência artificial que executam comandos sozinhos.</p>
-    </div>
+    </details>
 
-    <div class="faq-item">
-      <h3 data-i18n="faq_q3">Como funcionam os modelos inclusos nildoxzbr 1 e 2?</h3>
+    <details class="faq-item">
+      <summary data-i18n="faq_q3">Como funcionam os modelos inclusos nildoxzbr 1 e 2?</summary>
       <p data-i18n="faq_a3">São modelos nativos inclusos na IDE sem mensalidade ou chaves de API. Eles contam com capacidade avançada de código e visão multimodal para imagens de interface. Se houver qualquer instabilidade ou limite momentâneo da rede, basta alternar o Modo Avião por 5 segundos para restabelecer a conexão limpa imediatamente.</p>
-    </div>
+    </details>
 
-    <div class="faq-item">
-      <h3 data-i18n="faq_q4">O que é o motor JEV (Sistema 1)?</h3>
+    <details class="faq-item">
+      <summary data-i18n="faq_q4">O que é o motor JEV (Sistema 1)?</summary>
       <p data-i18n="faq_a4">Inspirado no conceito de decisão rápida de Daniel Kahneman, o JEV é um modelo reflexivo local que opera na CPU do aparelho em menos de 1 milissegundo. Ele analisa logs do terminal, previne loops de erro e comanda a auto-recuperação da IDE sem gastar tokens nem depender de internet.</p>
-    </div>
+    </details>
   </section>
 
   <!-- Call to Action Banner -->
@@ -1357,17 +1552,31 @@ RunService.RenderStepped:Connect(<span class="luau-kw">function</span>() <span c
     <h2 data-i18n="cta_title">Liberte-se do computador hoje mesmo</h2>
     <p data-i18n="cta_subtitle">Baixe a versão v3.0.80 DELUX oficial e experimente o futuro do desenvolvimento móvel de alto nível.</p>
     <a href="https://github.com/saboracaiteria/AI-Coding-IDE/releases/download/v3.0.80-delux/AI-Coding-IDE-v3.0.80-delux-arm64.apk" class="btn btn-primary" style="padding: 16px 36px; font-size: 1.08rem;">
-      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+      <svg aria-hidden="true" focusable="false" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
       <span data-i18n="cta_download">Baixar APK Oficial (v3.0.80 DELUX)</span>
     </a>
   </section>
+
+
+  <!-- nildoxzbr AI Engine -->
+  <section class="engine-section" id="nildoxzbr-engine" aria-labelledby="engine-heading">
+    <h2 id="engine-heading" data-i18n="engine_title">Motor Gratuito nildoxzbr AI &amp; Ecossistema CODEX-IDE</h2>
+    <p data-i18n-html="engine_desc">O <strong>AI Coding IDE (CODEX-IDE)</strong> integra nativamente a família de modelos <strong>nildoxzbr AI (1, 2, 3 e 4)</strong>, permitindo edição cirúrgica de código, leitura de workspace, terminal e geração de mídia sem exigir chave de API paga.</p>
+    <ul>
+      <li data-i18n-html="engine_li1"><strong>nildoxzbr AI / AI 2 / AI 3 / AI 4:</strong> execução autônoma multi-rodadas com ferramentas XML nativas e retry automático.</li>
+      <li data-i18n-html="engine_li2"><strong>Compilador APK On-Device:</strong> pipeline completo com AAPT2, ECJ, D8 e Apksig direto no Android.</li>
+      <li data-i18n-html="engine_li3"><strong>Google Flow Engine:</strong> geração de imagens (Nano Banana 2.1) e vídeos verticais 9:16 com áudio nativo em PT-BR.</li>
+    </ul>
+  </section>
+  </main>
 
   <!-- Footer -->
   <footer>
     <p data-i18n="footer_copy">© 2026 AI Coding IDE • Criado para desenvolvedores móveis de alta performance.</p>
     <p style="margin-top: 8px;">
-      <a href="https://github.com/saboracaiteria/AI-Coding-IDE" target="_blank" data-i18n="footer_repo">Repositório GitHub</a> • 
-      <a href="https://github.com/saboracaiteria/AI-Coding-IDE/releases/latest" target="_blank" data-i18n="footer_releases">Releases</a> • 
+      <a href="https://github.com/saboracaiteria/AI-Coding-IDE" target="_blank" rel="noopener noreferrer" data-i18n="footer_repo">Repositório GitHub</a> •
+      <a href="https://github.com/saboracaiteria/AI-Coding-IDE/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="footer_releases">Releases</a> •
+      <a href="mario-kart.html" data-i18n="footer_kart">Kart 3D Arcade</a> •
       <span data-i18n="footer_license">Distribuído sob Licença MIT</span>
     </p>
   </footer>
@@ -1480,7 +1689,21 @@ RunService.RenderStepped:Connect(<span class="luau-kw">function</span>() <span c
         footer_copy: "© 2026 AI Coding IDE • Criado para desenvolvedores móveis de alta performance.",
         footer_repo: "Repositório GitHub",
         footer_releases: "Releases",
-        footer_license: "Distribuído sob Licença MIT"
+        footer_license: "Distribuído sob Licença MIT",
+        skip_content: "Pular para o conteúdo",
+        gallery_title: "Veja a IDE por dentro",
+        gallery_subtitle: "Telas reais do aplicativo: editor, menus, comparativo e layout no celular e no PC. Toque numa imagem para ampliar.",
+        gal_layout: "Layout da AI Coding IDE no celular",
+        gal_cards: "Cards e menus da AI Coding IDE",
+        gal_pc: "Comparativo da AI Coding IDE com o PC",
+        gal_mobile: "Comparativo da AI Coding IDE no celular",
+        table_caption: "Comparativo entre editores mobile, Termux, Android Studio e AI Coding IDE",
+        engine_title: "Motor Gratuito nildoxzbr AI & Ecossistema CODEX-IDE",
+        engine_desc: "O <strong>AI Coding IDE (CODEX-IDE)</strong> integra nativamente a família de modelos <strong>nildoxzbr AI (1, 2, 3 e 4)</strong>, permitindo edição cirúrgica de código, leitura de workspace, terminal e geração de mídia sem exigir chave de API paga.",
+        engine_li1: "<strong>nildoxzbr AI / AI 2 / AI 3 / AI 4:</strong> execução autônoma multi-rodadas com ferramentas XML nativas e retry automático.",
+        engine_li2: "<strong>Compilador APK On-Device:</strong> pipeline completo com AAPT2, ECJ, D8 e Apksig direto no Android.",
+        engine_li3: "<strong>Google Flow Engine:</strong> geração de imagens (Nano Banana 2.1) e vídeos verticais 9:16 com áudio nativo em PT-BR.",
+        footer_kart: "Kart 3D Arcade"
       },
       en: {
         page_title: "AI Coding IDE — Android IDE with Native APK Compiler & AI Agent",
@@ -1587,7 +1810,21 @@ RunService.RenderStepped:Connect(<span class="luau-kw">function</span>() <span c
         footer_copy: "© 2026 AI Coding IDE • Engineered for high-performance mobile developers.",
         footer_repo: "GitHub Repository",
         footer_releases: "Releases",
-        footer_license: "Distributed under MIT License"
+        footer_license: "Distributed under MIT License",
+        skip_content: "Skip to content",
+        gallery_title: "See the IDE from the inside",
+        gallery_subtitle: "Real app screens: editor, menus, comparison and layout on phone and PC. Tap an image to enlarge it.",
+        gal_layout: "AI Coding IDE layout on the phone",
+        gal_cards: "AI Coding IDE cards and menus",
+        gal_pc: "AI Coding IDE compared with PC",
+        gal_mobile: "AI Coding IDE comparison on the phone",
+        table_caption: "Comparison between mobile editors, Termux, Android Studio and AI Coding IDE",
+        engine_title: "Free nildoxzbr AI Engine & CODEX-IDE Ecosystem",
+        engine_desc: "<strong>AI Coding IDE (CODEX-IDE)</strong> natively integrates the <strong>nildoxzbr AI (1, 2, 3 and 4)</strong> model family, enabling surgical code editing, workspace reading, terminal and media generation with no paid API key.",
+        engine_li1: "<strong>nildoxzbr AI / AI 2 / AI 3 / AI 4:</strong> autonomous multi-round execution with native XML tools and automatic retry.",
+        engine_li2: "<strong>On-Device APK Compiler:</strong> full AAPT2, ECJ, D8 and Apksig pipeline right on Android.",
+        engine_li3: "<strong>Google Flow Engine:</strong> image generation (Nano Banana 2.1) and vertical 9:16 videos with native audio.",
+        footer_kart: "Kart 3D Arcade"
       },
       tr: {
         page_title: "AI Coding IDE — Yerel APK Derleyicili ve Otonom Yapay Zekalı Android IDE",
@@ -1694,7 +1931,21 @@ RunService.RenderStepped:Connect(<span class="luau-kw">function</span>() <span c
         footer_copy: "© 2026 AI Coding IDE • Yüksek performanslı mobil geliştiriciler için tasarlandı.",
         footer_repo: "GitHub Deposu",
         footer_releases: "Sürümler",
-        footer_license: "MIT Lisansı altında dağıtılmaktadır"
+        footer_license: "MIT Lisansı altında dağıtılmaktadır",
+        skip_content: "İçeriğe atla",
+        gallery_title: "IDE’yi içeriden görün",
+        gallery_subtitle: "Gerçek uygulama ekranları: editör, menüler, karşılaştırma ve telefonda/PC’de düzen. Büyütmek için bir görsele dokunun.",
+        gal_layout: "Telefonda AI Coding IDE düzeni",
+        gal_cards: "AI Coding IDE kartları ve menüleri",
+        gal_pc: "AI Coding IDE ile PC karşılaştırması",
+        gal_mobile: "Telefonda AI Coding IDE karşılaştırması",
+        table_caption: "Mobil editörler, Termux, Android Studio ve AI Coding IDE karşılaştırması",
+        engine_title: "Ücretsiz nildoxzbr AI Motoru ve CODEX-IDE Ekosistemi",
+        engine_desc: "<strong>AI Coding IDE (CODEX-IDE)</strong>, <strong>nildoxzbr AI (1, 2, 3 ve 4)</strong> model ailesini yerel olarak entegre eder; ücretli API anahtarı olmadan hassas kod düzenleme, çalışma alanı okuma, terminal ve medya üretimi sağlar.",
+        engine_li1: "<strong>nildoxzbr AI / AI 2 / AI 3 / AI 4:</strong> yerel XML araçları ve otomatik yeniden deneme ile çok turlu otonom yürütme.",
+        engine_li2: "<strong>Cihaz İçi APK Derleyici:</strong> Android üzerinde tam AAPT2, ECJ, D8 ve Apksig hattı.",
+        engine_li3: "<strong>Google Flow Engine:</strong> görsel üretimi (Nano Banana 2.1) ve yerel sesli dikey 9:16 videolar.",
+        footer_kart: "Kart 3D Arcade"
       },
       ru: {
         page_title: "AI Coding IDE — Android IDE со встроенным компилятором APK и автономным ИИ",
@@ -1801,7 +2052,21 @@ RunService.RenderStepped:Connect(<span class="luau-kw">function</span>() <span c
         footer_copy: "© 2026 AI Coding IDE • Создано для высокопроизводительных мобильных разработчиков.",
         footer_repo: "Репозиторий GitHub",
         footer_releases: "Релизы",
-        footer_license: "Распространяется по лицензии MIT"
+        footer_license: "Распространяется по лицензии MIT",
+        skip_content: "Перейти к содержимому",
+        gallery_title: "Посмотрите IDE изнутри",
+        gallery_subtitle: "Реальные экраны приложения: редактор, меню, сравнение и интерфейс на телефоне и ПК. Нажмите на изображение, чтобы увеличить.",
+        gal_layout: "Интерфейс AI Coding IDE на телефоне",
+        gal_cards: "Карточки и меню AI Coding IDE",
+        gal_pc: "Сравнение AI Coding IDE с ПК",
+        gal_mobile: "Сравнение AI Coding IDE на телефоне",
+        table_caption: "Сравнение мобильных редакторов, Termux, Android Studio и AI Coding IDE",
+        engine_title: "Бесплатный движок nildoxzbr AI и экосистема CODEX-IDE",
+        engine_desc: "<strong>AI Coding IDE (CODEX-IDE)</strong> нативно интегрирует семейство моделей <strong>nildoxzbr AI (1, 2, 3 и 4)</strong>: точечное редактирование кода, чтение рабочей области, терминал и генерация медиа без платного API-ключа.",
+        engine_li1: "<strong>nildoxzbr AI / AI 2 / AI 3 / AI 4:</strong> автономное многораундовое выполнение с нативными XML-инструментами и автоповтором.",
+        engine_li2: "<strong>Компилятор APK на устройстве:</strong> полный конвейер AAPT2, ECJ, D8 и Apksig прямо на Android.",
+        engine_li3: "<strong>Google Flow Engine:</strong> генерация изображений (Nano Banana 2.1) и вертикальных видео 9:16 с родным звуком.",
+        footer_kart: "Kart 3D Arcade"
       },
       zh: {
         page_title: "AI Coding IDE — 内置原生 APK 编译器与自治 AI 的 Android IDE",
@@ -1908,7 +2173,21 @@ RunService.RenderStepped:Connect(<span class="luau-kw">function</span>() <span c
         footer_copy: "© 2026 AI Coding IDE • 为高性能移动开发者而生。",
         footer_repo: "GitHub 仓库",
         footer_releases: "版本发布",
-        footer_license: "根据 MIT 许可证分发"
+        footer_license: "根据 MIT 许可证分发",
+        skip_content: "跳到内容",
+        gallery_title: "看看 IDE 内部",
+        gallery_subtitle: "真实应用界面：编辑器、菜单、对比以及手机和电脑上的布局。点击图片可放大。",
+        gal_layout: "手机上的 AI Coding IDE 布局",
+        gal_cards: "AI Coding IDE 卡片与菜单",
+        gal_pc: "AI Coding IDE 与电脑对比",
+        gal_mobile: "手机上的 AI Coding IDE 对比",
+        table_caption: "移动编辑器、Termux、Android Studio 与 AI Coding IDE 的对比",
+        engine_title: "免费 nildoxzbr AI 引擎与 CODEX-IDE 生态",
+        engine_desc: "<strong>AI Coding IDE (CODEX-IDE)</strong> 原生集成 <strong>nildoxzbr AI（1、2、3 和 4）</strong>模型家族，无需付费 API 密钥即可精准编辑代码、读取工作区、使用终端和生成媒体。",
+        engine_li1: "<strong>nildoxzbr AI / AI 2 / AI 3 / AI 4：</strong>使用原生 XML 工具和自动重试的多轮自主执行。",
+        engine_li2: "<strong>设备端 APK 编译器：</strong>在 Android 上完整的 AAPT2、ECJ、D8 和 Apksig 流程。",
+        engine_li3: "<strong>Google Flow Engine：</strong>图像生成（Nano Banana 2.1）和带原生音频的竖屏 9:16 视频。",
+        footer_kart: "Kart 3D Arcade"
       },
       es: {
         page_title: "AI Coding IDE — IDE Android con Compilador APK e IA Autónoma",
@@ -2015,13 +2294,27 @@ RunService.RenderStepped:Connect(<span class="luau-kw">function</span>() <span c
         footer_copy: "© 2026 AI Coding IDE • Diseñado para desarrolladores móviles de alto rendimiento.",
         footer_repo: "Repositorio GitHub",
         footer_releases: "Lanzamientos",
-        footer_license: "Distribuido bajo Licencia MIT"
+        footer_license: "Distribuido bajo Licencia MIT",
+        skip_content: "Saltar al contenido",
+        gallery_title: "Mira la IDE por dentro",
+        gallery_subtitle: "Pantallas reales de la app: editor, menús, comparativa y diseño en el teléfono y en PC. Toca una imagen para ampliarla.",
+        gal_layout: "Diseño de AI Coding IDE en el teléfono",
+        gal_cards: "Tarjetas y menús de AI Coding IDE",
+        gal_pc: "Comparativa de AI Coding IDE con PC",
+        gal_mobile: "Comparativa de AI Coding IDE en el teléfono",
+        table_caption: "Comparativa entre editores móviles, Termux, Android Studio y AI Coding IDE",
+        engine_title: "Motor gratuito nildoxzbr AI y ecosistema CODEX-IDE",
+        engine_desc: "<strong>AI Coding IDE (CODEX-IDE)</strong> integra de forma nativa la familia de modelos <strong>nildoxzbr AI (1, 2, 3 y 4)</strong>, con edición quirúrgica de código, lectura del workspace, terminal y generación de medios sin clave API de pago.",
+        engine_li1: "<strong>nildoxzbr AI / AI 2 / AI 3 / AI 4:</strong> ejecución autónoma en varias rondas con herramientas XML nativas y reintento automático.",
+        engine_li2: "<strong>Compilador APK en el dispositivo:</strong> flujo completo con AAPT2, ECJ, D8 y Apksig directo en Android.",
+        engine_li3: "<strong>Google Flow Engine:</strong> generación de imágenes (Nano Banana 2.1) y vídeos verticales 9:16 con audio nativo.",
+        footer_kart: "Kart 3D Arcade"
       }
     };
 
     function setLanguage(lang) {
       const current = I18N[lang] ? lang : 'pt';
-      const strings = I18N[current];
+      const strings = Object.assign({}, I18N.pt, I18N[current]);
       const htmlLang = { pt: 'pt-BR', en: 'en', tr: 'tr', ru: 'ru', zh: 'zh-CN', es: 'es' };
       document.documentElement.lang = htmlLang[current] || 'pt-BR';
       document.title = strings.page_title;
@@ -2031,6 +2324,9 @@ RunService.RenderStepped:Connect(<span class="luau-kw">function</span>() <span c
 
       const ogDesc = document.querySelector('meta[property="og:description"]');
       if (ogDesc) ogDesc.setAttribute('content', strings.meta_desc);
+
+      const ogLocale = document.querySelector('meta[property="og:locale"]');
+      if (ogLocale) ogLocale.setAttribute('content', { pt: 'pt_BR', en: 'en_US', tr: 'tr_TR', ru: 'ru_RU', zh: 'zh_CN', es: 'es_ES' }[current] || 'pt_BR');
 
       const twitterDesc = document.querySelector('meta[name="twitter:description"]');
       if (twitterDesc) twitterDesc.setAttribute('content', strings.meta_desc);
@@ -2103,14 +2399,5 @@ RunService.RenderStepped:Connect(<span class="luau-kw">function</span>() <span c
     });
   </script>
 
-  <section id="nildoxzbr-engine" style="max-width:960px;margin:40px auto;padding:24px;border-radius:16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
-    <h2>Motor Gratuito nildoxzbr AI &amp; Ecossistema CODEX-IDE</h2>
-    <p>O <strong>AI Coding IDE (CODEX-IDE)</strong> integra nativamente a família de modelos <strong>nildoxzbr AI (1, 2, 3 e 4)</strong>, permitindo edição cirúrgica de código, leitura de workspace, terminal e geração de mídia sem exigir chave de API paga.</p>
-    <ul>
-      <li><strong>nildoxzbr AI / AI 2 / AI 3 / AI 4:</strong> execução autônoma multi-rodadas com ferramentas XML nativas e retry automático.</li>
-      <li><strong>Compilador APK On-Device:</strong> pipeline completo com AAPT2, ECJ, D8 e Apksig direto no Android.</li>
-      <li><strong>Google Flow Engine:</strong> geração de imagens (Nano Banana 2.1) e vídeos verticais 9:16 com áudio nativo em PT-BR.</li>
-    </ul>
-  </section>
 </body>
 </html>

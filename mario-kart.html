@@ -48,25 +48,26 @@
 }
 </script>
 <script>
-window.onerror = function(msg, url, line, col, error) {
-  var errDiv = document.getElementById('debug-error-log');
-  if(!errDiv){
-    errDiv = document.createElement('div');
-    errDiv.id = 'debug-error-log';
-    errDiv.style = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(180,0,0,0.95);color:#fff;z-index:99999;padding:20px;font-family:monospace;font-size:14px;overflow:auto;word-break:break-all;';
-    document.body.appendChild(errDiv);
-  }
-  errDiv.innerHTML += '<p style="margin-bottom:10px;border-bottom:1px solid #ffaaaa;"><b>⚠️ ERRO JS:</b> ' + msg + '<br><b>Fonte:</b> ' + url + ':' + line + ':' + (col||0) + '</p>';
-};
+function showLoadError(message) {
+  var box = document.getElementById('load-error');
+  if (!box) return;
+  var text = document.getElementById('load-error-text');
+  if (text) text.textContent = message;
+  box.classList.remove('hidden');
+}
+window.addEventListener('error', function (event) {
+  if (window.__kartStarted) return;
+  showLoadError('Não foi possível iniciar o jogo 3D neste aparelho/navegador. Confira a conexão e toque em tentar de novo.');
+});
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;overflow:hidden;background:#05030a;font-family:'Arial Black',Arial,sans-serif;color:#fff}
-#game-container{position:relative;width:100%;height:100%;background:#000;overflow:hidden}
+html,body{width:100%;height:100%;height:100dvh;overflow:hidden;background:#05030a;font-family:'Arial Black',Arial,sans-serif;color:#fff}
+#game-container{position:relative;width:100%;height:100%;height:100dvh;background:#000;overflow:hidden}
 #canvas3d{display:block;width:100%;height:100%;touch-action:none}
 
 /* ===== TELA INICIAL / SHOWROOM UI ===== */
-#screen-select{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:space-between;padding:14px;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,rgba(5,2,15,0.7) 80%,rgba(2,0,8,0.95) 100%)}
+#screen-select{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,rgba(5,2,15,0.7) 80%,rgba(2,0,8,0.95) 100%)}
 .screen-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,8,30,.96),rgba(60,12,20,.96));display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:12;padding:16px;text-align:center;overflow-y:auto}
 .hidden{display:none!important}
 
@@ -94,7 +95,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05030a;font-family:
 .char-pill:active{transform:scale(0.92)}
 .char-pill.selected{background:rgba(255,215,0,0.25);border-color:#ffd700;box-shadow:0 0 16px rgba(255,215,0,0.6);transform:translateY(-4px)}
 .char-pill .icon{font-size:20px;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
-.char-pill .name{font-size:10px}
+.char-pill .name{font-size:10px;display:block}
 
 .track-row{display:flex;justify-content:center;gap:8px;padding:2px}
 .track-pill{background:rgba(255,255,255,0.06);border:2px solid rgba(255,255,255,0.2);border-radius:12px;padding:8px 12px;font-size:11px;cursor:pointer;transition:0.2s;flex:1;text-align:center;white-space:nowrap}
@@ -116,7 +117,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05030a;font-family:
 .hud-bottom{display:flex;justify-content:space-between;align-items:flex-end}
 #msg-banner{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%) scale(.4);font-size:clamp(50px,12vw,110px);font-weight:900;color:#ffe600;text-shadow:4px 4px 0 #000,-4px -4px 0 #000,4px -4px 0 #000,-4px 4px 0 #000,0 0 32px rgba(255,230,0,.8);z-index:8;pointer-events:none;opacity:0}
 #msg-banner.active{opacity:1;transform:translate(-50%,-50%) scale(1);transition:transform .25s cubic-bezier(.175,.885,.32,1.4),opacity .15s}
-.touch-controls{position:absolute;inset:0;z-index:6;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-end;padding:16px}
+.touch-controls{position:absolute;inset:0;z-index:6;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-end;padding:16px calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
 .dpad{display:flex;gap:12px}
 .actions{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
 .actions .row{display:flex;gap:10px}
@@ -128,10 +129,43 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05030a;font-family:
 .standings li{display:flex;justify-content:space-between;gap:16px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);border-radius:10px;padding:8px 14px;margin-bottom:6px;font-size:14px}
 .standings li.me{background:rgba(255,215,0,.25);border-color:#ffd700}
 .standings .ptime{font-family:monospace;color:#7fe7ff;font-size:13px;align-self:center}
+button{font:inherit;color:inherit}
+.char-pill,.track-pill{text-align:center}
+:focus-visible{outline:3px solid #00e5ff;outline-offset:3px}
+#load-error{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:50;width:min(420px,calc(100vw - 32px));background:rgba(20,8,28,.97);border:2px solid #ffcc00;border-radius:18px;padding:22px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.7)}
+#load-error h2{font-size:20px;margin-bottom:10px;color:#ffd700}
+#load-error p{font-family:sans-serif;font-size:14px;line-height:1.5;color:#eee;margin-bottom:16px}
+@media (max-width:560px){
+  .showroom-info{top:104px;left:10px;min-width:132px;padding:9px 11px}
+  .char-title{font-size:15px}
+  .track-row{justify-content:flex-start;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .track-row::-webkit-scrollbar{display:none}
+  .track-pill{flex:0 0 auto}
+  .char-row{justify-content:flex-start;scrollbar-width:none}
+  .char-row::-webkit-scrollbar{display:none}
+  #minimap{width:82px;height:82px;top:76px;right:10px}
+  .touch-btn{width:56px;height:56px}
+  .touch-btn.acc{width:68px;height:68px}
+  .hud-box{padding:5px 9px}
+  .item-slot{width:48px;height:48px;font-size:26px}
+}
+@media (max-height:560px){
+  .showroom-info{display:none}
+  .selector-panel{padding:6px 10px}
+  .btn-start{padding:10px 34px}
+}
+@media (prefers-reduced-motion:reduce){
+  .title-logo,.item-slot{animation:none}
+}
 </style>
 </head>
 <body>
 <div id="game-container">
+<div id="load-error" class="hidden" role="alert">
+  <h2>🏎️ O jogo não carregou</h2>
+  <p id="load-error-text">Não foi possível iniciar o jogo 3D. Confira a conexão e tente de novo.</p>
+  <button class="btn-start" type="button" onclick="location.reload()">Tentar de novo</button>
+</div>
 <canvas id="canvas3d"></canvas>
 
 <!-- TELA INICIAL COM SHOWROOM 3D -->
@@ -166,7 +200,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05030a;font-family:
       <div class="section-label" style="margin-top:8px">2. Escolha o Circuito</div>
       <div class="track-row" id="trackRow"></div>
     </div>
-    <button class="btn-start" id="btnStartGame">🏁 INICIAR CORRIDA</button>
+    <button type="button" class="btn-start" id="btnStartGame">🏁 INICIAR CORRIDA</button>
   </div>
 </div>
 
@@ -176,7 +210,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05030a;font-family:
   <div style="font-size:28px;color:#ffd700;margin-bottom:6px" id="resultPos"></div>
   <div style="font-size:14px;color:#9fd8ff;font-family:monospace;margin-bottom:6px" id="resultTime"></div>
   <ul class="standings" id="standingsList"></ul>
-  <button class="btn-start" id="btnRestart">🔄 VOLTAR A JOGAR</button>
+  <button type="button" class="btn-start" id="btnRestart">🔄 VOLTAR A JOGAR</button>
 </div>
 
 <!-- HUD DE JOGO -->
@@ -201,19 +235,24 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05030a;font-family:
 <!-- CONTROLES TOUCH -->
 <div class="touch-controls hidden" id="touchControls">
   <div class="dpad">
-    <div class="touch-btn" id="btnLeft">◀</div>
-    <div class="touch-btn" id="btnRight">▶</div>
+    <button type="button" class="touch-btn" id="btnLeft" aria-label="Virar para a esquerda">◀</button>
+    <button type="button" class="touch-btn" id="btnRight" aria-label="Virar para a direita">▶</button>
   </div>
   <div class="actions">
-    <div class="row"><div class="touch-btn itemb" id="btnItem">🎁</div><div class="touch-btn" id="btnDrift">💨</div></div>
-    <div class="row"><div class="touch-btn" id="btnBrake">🛑</div><div class="touch-btn acc" id="btnAcc">🚀</div></div>
+    <div class="row"><button type="button" class="touch-btn itemb" id="btnItem" aria-label="Usar item">🎁</button><button type="button" class="touch-btn" id="btnDrift" aria-label="Deslizar (drift)">💨</button></div>
+    <div class="row"><button type="button" class="touch-btn" id="btnBrake" aria-label="Frear">🛑</button><button type="button" class="touch-btn acc" id="btnAcc" aria-label="Acelerar">🚀</button></div>
   </div>
 </div>
 </div>
 
-<script src="http://127.0.0.1:8085/three.min.js"></script>
-<script src="/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+if (typeof THREE === 'undefined') {
+  var fallback = document.createElement('script');
+  fallback.src = 'https://unpkg.com/three@0.128.0/build/three.min.js';
+  document.head.appendChild(fallback);
+}
+</script>
 <script>
 /* ===== DADOS DO JOGO ===== */
 var CHARACTERS = [
@@ -385,6 +424,14 @@ function buildShowroomScene(){
 }
 
 function updateShowroomKart(charData){
+  if(!showroomPedestal){
+    $('infoCharName').innerHTML = charData.icon + ' ' + charData.name;
+    $('infoCharName').style.color = '#' + charData.col.toString(16).padStart(6,'0');
+    $('barSpd').style.width = charData.spd + '%';
+    $('barAcc').style.width = charData.acc + '%';
+    $('barWgt').style.width = charData.wgt + '%';
+    return;
+  }
   if(showroomKart){
     showroomPedestal.remove(showroomKart);
   }
@@ -408,9 +455,12 @@ var charRow = $('charRow'), trackRow = $('trackRow'), btnStart = $('btnStartGame
 function renderMenu(){
   charRow.innerHTML = '';
   CHARACTERS.forEach(function(c){
-    var d = document.createElement('div');
+    var d = document.createElement('button');
+    d.type = 'button';
     d.className = 'char-pill' + (c === selChar ? ' selected' : '');
-    d.innerHTML = '<div class="icon" style="background:#'+c.col.toString(16).padStart(6,'0')+'">'+c.icon+'</div><div class="name">'+c.name+'</div>';
+    d.setAttribute('aria-pressed', c === selChar ? 'true' : 'false');
+    d.setAttribute('aria-label', 'Piloto ' + c.name);
+    d.innerHTML = '<span class="icon" style="background:#'+c.col.toString(16).padStart(6,'0')+'">'+c.icon+'</span><span class="name">'+c.name+'</span>';
     d.onclick = function(){
       selChar = c;
       updateShowroomKart(c);
@@ -422,8 +472,10 @@ function renderMenu(){
 
   trackRow.innerHTML = '';
   TRACKS.forEach(function(t){
-    var d = document.createElement('div');
+    var d = document.createElement('button');
+    d.type = 'button';
     d.className = 'track-pill' + (t === selTrack ? ' selected' : '');
+    d.setAttribute('aria-pressed', t === selTrack ? 'true' : 'false');
     d.textContent = t.name;
     d.onclick = function(){
       selTrack = t;
@@ -470,6 +522,22 @@ function bindBtn(id, tap){
     el.addEventListener('mousedown', on); el.addEventListener('mouseup', off); el.addEventListener('mouseleave', off);
   }
 }
+
+function resetControls(){
+  keys.left = keys.right = keys.up = keys.down = keys.drift = false;
+  ['btnLeft','btnRight','btnAcc','btnBrake','btnDrift','btnItem'].forEach(function(id){
+    var el = $(id); if(el) el._d = false;
+  });
+}
+window.addEventListener('blur', resetControls);
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden){
+    resetControls();
+    if(AC && AC.state === 'running') AC.suspend();
+  } else if(AC && AC.state === 'suspended' && gameState !== 'MENU'){
+    AC.resume();
+  }
+});
 
 bindBtn('btnLeft'); bindBtn('btnRight'); bindBtn('btnAcc'); bindBtn('btnBrake'); bindBtn('btnDrift');
 bindBtn('btnItem', function(){ useItem(playerKart); });
@@ -1221,7 +1289,10 @@ var scrSel = $('screen-select'), scrRes = $('screen-result'), hudEl = $('hud');
 var hLap = $('hudLap'), hTime = $('hudTime'), hPos = $('hudPos'), hCoins = $('hudCoins'), hSpd = $('hudSpeed'), banner = $('msg-banner');
 var miniMapCanvas = $('minimap'), touchControls = $('touchControls');
 
-btnStart.onclick = function(){ initAudio(); startRace(); };
+btnStart.onclick = function(){
+  try { sessionStorage.setItem('kart_sel', JSON.stringify({char: selChar.id, track: selTrack.id})); } catch(e){}
+  initAudio(); startRace();
+};
 $('btnRestart').onclick = function(){ location.reload(); };
 
 function startRace(){
@@ -1369,19 +1440,29 @@ function startGameEngine(){
   try {
     if (typeof THREE === 'undefined') {
       engineAttempts++;
-      if (engineAttempts > 35) {
-        throw new Error("A biblioteca Three.js não pôde ser carregada. Verifique se o arquivo three.min.js está na raiz ou se há conexão com a internet.");
+      if (engineAttempts > 100) {
+        throw new Error("A biblioteca 3D não pôde ser carregada. Confira a conexão com a internet e tente de novo.");
       }
       setTimeout(startGameEngine, 100);
       return;
     }
-    initThree();
+    try {
+      var savedSel = JSON.parse(sessionStorage.getItem('kart_sel') || 'null');
+      if(savedSel){
+        CHARACTERS.forEach(function(c){ if(c.id === savedSel.char) selChar = c; });
+        TRACKS.forEach(function(t){ if(t.id === savedSel.track) selTrack = t; });
+      }
+    } catch(e){}
     renderMenu();
+    initThree();
+    window.__kartStarted = true;
     requestAnimationFrame(animateLoop);
     console.log("Super Mario Kart 3D iniciado com sucesso!");
   } catch(err) {
     console.error("Falha ao inicializar 3D:", err);
-    window.onerror(err.message || String(err), window.location.href, 0, 0, err);
+    showLoadError(/webgl/i.test(err.message || '')
+      ? 'Este aparelho/navegador não conseguiu abrir o gráfico 3D (WebGL). Tente outro navegador ou reinicie o aparelho.'
+      : (err.message || 'Não foi possível iniciar o jogo 3D neste aparelho/navegador.'));
   }
 }
 
